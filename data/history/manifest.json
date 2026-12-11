@@ -1,0 +1,19 @@
+{
+  "symbol": "ETHUSDT",
+  "start_utc": "2023-11-01T00:00:00Z",
+  "end_exclusive_utc": "2026-12-01T00:00:00Z",
+  "price_rows": 27024,
+  "funding_events": 3378,
+  "sources": {
+    "spot": "https://api.binance.com/api/v3/klines",
+    "mark": "https://fapi.binance.com/fapi/v1/markPriceKlines",
+    "funding": "https://fapi.binance.com/fapi/v1/fundingRate"
+  },
+  "raw_sha256": {
+    "spot": "d0854e932756ba57cc6e1db477fa6c1f9a82a662c0d9d339aa49c30a46f1ede9",
+    "mark": "7b77a3ba693367fbf320790bc8f3db21248a3e035e93a985b794d48e183a0d6c",
+    "funding": "fd07af479e0720233cfadb2a11af3cd84fc5f084723a54b4d01bfdb55dc9892b"
+  },
+  "time_convention": "hourly close available at the following hour boundary",
+  "funding_convention": "event time and markPrice returned in funding history"
+}

@@ -1,0 +1,47 @@
+{
+  "pair_attribution": {
+    "FIXED": {
+      "basis_pnl_usdt": -0.33212475289263266,
+      "funding_pnl_usdt": 71.48669383817149,
+      "commissions_pnl_usdt": -8.247724081202133,
+      "liquidation_pnl_usdt": 0.0,
+      "average_exposure_eth": 2.767706274107963,
+      "executed_increases": 0,
+      "executed_reductions": 0
+    },
+    "BASE": {
+      "basis_pnl_usdt": -1.614950798110421,
+      "funding_pnl_usdt": 88.67212247956938,
+      "commissions_pnl_usdt": -30.864140921473513,
+      "liquidation_pnl_usdt": 0.0,
+      "average_exposure_eth": 3.9648150972651126,
+      "executed_increases": 22,
+      "executed_reductions": 16
+    },
+    "NEW": {
+      "basis_pnl_usdt": -0.10203349543834528,
+      "funding_pnl_usdt": 90.12871014217733,
+      "commissions_pnl_usdt": -19.83006138621582,
+      "liquidation_pnl_usdt": 0.0,
+      "average_exposure_eth": 3.6782582797450543,
+      "executed_increases": 2,
+      "executed_reductions": 8
+    }
+  },
+  "new_upper_band_checks": {
+    "nonpositive expected gain": 1775,
+    "AR(1) condition failed": 378,
+    "accepted": 2
+  },
+  "new_accepted_signals": [
+    {
+      "signal_utc": "2026-02-07T09:00:00+00:00",
+      "score_usdt": 0.9554425473062857
+    },
+    {
+      "signal_utc": "2026-06-26T20:00:00+00:00",
+      "score_usdt": 3.4632947431187064
+    }
+  ],
+  "daily_lending_observations": 244
+}

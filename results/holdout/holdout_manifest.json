@@ -1,0 +1,68 @@
+{
+  "sample_period": "holdout",
+  "first_market_utc": "2026-01-01T01:00:00+00:00",
+  "last_market_utc": "2026-09-01T00:00:00+00:00",
+  "last_observation_utc": "2026-09-01T00:00:00.005000+00:00",
+  "signals_allowed_from_utc": "2026-01-04T00:00:00+00:00",
+  "market_bars": 5832,
+  "funding_events_in_sample": 729,
+  "python": "3.12.0",
+  "dependencies": {
+    "fractal-defi": "1.4.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "loguru": "0.8.0"
+  },
+  "calibration_config_sha256": "32e30efdd76d4afaf4352a689202b98ebf3102f378cc13985d9b0878cabcd8a3",
+  "comparison_flags": [
+    "--lower",
+    "0.105",
+    "--target",
+    "0.165",
+    "--upper",
+    "0.215",
+    "--window",
+    "48",
+    "--horizon-hours",
+    "8",
+    "--warmup-bars",
+    "72",
+    "--capital",
+    "10000.0",
+    "--cash-share",
+    "0.01",
+    "--spot-fee",
+    "0.0005",
+    "--perp-fee",
+    "0.0005"
+  ],
+  "settings": {
+    "band": {
+      "lower": 0.105,
+      "target": 0.165,
+      "upper": 0.215
+    },
+    "window_hours": 48,
+    "horizon_hours": 8,
+    "warmup_bars": 72,
+    "capital_usdt": 10000.0,
+    "cash_share": 0.01,
+    "spot_fee": 0.0005,
+    "perp_fee": 0.0005,
+    "maintenance_rate": 0.02,
+    "execution_lag_bars": 1
+  },
+  "lending_source": "https://mainnet.gateway.tenderly.co",
+  "lending_index_sha256": "72c7471b95cca1ac72eec66f154f3d27965f2acfcbed67adbb20732c8f696994",
+  "lending_index_blocks": [
+    24136351,
+    25878704
+  ],
+  "lending_method": "USDT supply NAV from the Aave V3 normalized income index ratio at the holdout boundaries; incentives, gas and transaction costs excluded.",
+  "new_upper_band_checks": {
+    "AR(1) condition failed": 378,
+    "accepted": 2,
+    "nonpositive expected gain": 1775
+  },
+  "new_executed_increases": 2
+}

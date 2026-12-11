@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{NotoSerif-Regular.ttf}[
+  Path=fonts/,
+  BoldFont=NotoSerif-Regular.ttf,
+  ItalicFont=NotoSerif-Italic.ttf,
+  BoldItalicFont=NotoSerif-Italic.ttf]
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\newfontfamily\cyrillicfont{NotoSerif-Regular.ttf}[
+  Path=fonts/,
+  BoldFont=NotoSerif-Regular.ttf,
+  ItalicFont=NotoSerif-Italic.ttf,
+  Script=Cyrillic]
+\newfontfamily\cyrillicfonttt{NotoSerif-Regular.ttf}[Path=fonts/,Script=Cyrillic]
+\usepackage{amsmath,amssymb,booktabs,geometry,graphicx,microtype,float,hyperref}
+\geometry{margin=23mm}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\linespread{1.18}
+\setlength{\emergencystretch}{5em}
+\setlength{\jot}{7pt}
+\newcommand{\E}{\mathbb E}
+
+\title{Управление залогом в стратегии spot--perpetual\\с учётом переменного базиса}
+\author{Грановский А.А., Дармограй Д.З.}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\begin{abstract}
+Исследуется стратегия длинной позиции в ETH и короткой позиции в бессрочном фьючерсе на ETH. К правилу ребалансировки по доле залога добавлен фильтр увеличений, основанный на авторегрессии долларового базиса. Параметры выбраны на данных ноября 2023 года -- декабря 2025 года и проверены на данных января -- августа 2026 года. На отложенном периоде конечный капитал составил 10\,070,20 USDT против 10\,056,19 USDT у правила без фильтра при начальном капитале 10\,000 USDT.
+\end{abstract}
+
+\section{Математическая модель}
+
+Все денежные величины выражаются в USDT. Используются обозначения:
+\par\noindent
+\begin{tabular}{@{}l@{\hspace{1em}}p{0.78\linewidth}@{}}
+$p_t, f_t$ & спотовая цена ETH и mark-цена perpetual;\\
+$Q_t, H_t$ & количество ETH на спотовом счёте и подписанный объём perpetual;\\
+$M_t, C_t$ & капитал фьючерсного счёта и свободный денежный остаток;\\
+$V_t$ & полный капитал стратегии;\\
+$F_j, o_j$ & ставка и расчётная цена $j$-й выплаты фандинга.
+\end{tabular}
+
+При постоянном отношении цен $f_t=\zeta p_t$ нейтральность к общему движению цены даёт $H_t=-Q_t/\zeta$. Для переменного базиса применяется хедж равными объёмами ETH: $H_t=-Q_t$. Относительный и долларовый базис равны
+\begin{equation}
+b_t=\frac{f_t}{p_t}-1,\qquad g_t=f_t-p_t=p_tb_t,\qquad
+V_t=Q_tp_t+M_t+C_t.
+\label{eq:basis}
+\end{equation}
+На интервале $[s,t]$ без сделок $Q_t=Q$ и $H_t=-Q$. При выплате $F_j>0$ короткая позиция получает $Qo_jF_j$. Изменение капитала с учётом комиссий $K_{s,t}$ составляет
+\begin{equation}
+V_t-V_s=-Q(g_t-g_s)+Q\sum_{s<u_j\leq t}o_jF_j-K_{s,t}.
+\label{eq:pnl}
+\end{equation}
+Доля залога $\alpha_t=M_t/V_t$, плечо короткой позиции $L_t=Q_tf_t/M_t$. При доле поддерживающей маржи $\theta_F$ ликвидация наступает при $M_t\leq\theta_FQ_tf_t$. В расчёте принято $\theta_F=0{,}02$.
+
+\subsection{Правило управления позицией}
+
+Пусть $0<\alpha_L<\alpha^\dagger<\alpha_U<1$. При $\alpha_t\leq\alpha_L$ обе ноги сокращаются, при $\alpha_t\geq\alpha_U$ могут увеличиваться; после сделки доля залога возвращается к $\alpha^\dagger$. Без комиссий изменение объёма равно
+\begin{equation}
+\Delta Q_t=\frac{(\alpha_t-\alpha^\dagger)V_t}{p_t},\qquad
+Q_t^{\mathrm{post}}=Q_t+\Delta Q_t,\qquad
+H_t^{\mathrm{post}}=-Q_t^{\mathrm{post}}.
+\label{eq:rebalance}
+\end{equation}
+В бэктесте объём пересчитывается по цене исполнения с учётом комиссий обеих ног, чтобы получить целевую долю залога после сделки. Для увеличения на $\Delta Q_t>0$ расходы при спотовой комиссии $\kappa_S$ и комиссии perpetual $\kappa_F$ равны
+\begin{equation}
+K_{\mathrm{reb}}(\Delta Q_t)=\Delta Q_t\left(\frac{\kappa_Sp_t}{1-\kappa_S}+\kappa_Ff_t\right).
+\label{eq:cost}
+\end{equation}
+
+\subsection{Фильтр переменного базиса}
+
+Долларовый базис на часовом шаге описывается моделью $g_{k+1}=a+\phi g_k+\varepsilon_{k+1}$, где $\E[\varepsilon_{k+1}\mid\mathcal F_k]=0$. Параметры оцениваются методом наименьших квадратов по последним $w$ наблюдениям. При $0<\hat\phi_t<1$ среднее и прогноз на $h$ часов имеют вид
+\begin{equation}
+\hat{\bar g}_t=\frac{\hat a_t}{1-\hat\phi_t},\qquad
+\hat g_{t+h\mid t}=\hat{\bar g}_t+\hat\phi_t^h(g_t-\hat{\bar g}_t).
+\label{eq:forecast}
+\end{equation}
+Обозначим через $N_t$ число известных выплат фандинга к моменту решения. Оценка выплаты на один ETH за горизонт $h$ и условный эффект дополнительной позиции определены как
+\begin{equation}
+\hat c_{t,h}=\frac{h}{8N_t}\sum_{u_j\leq t}o_jF_j,\qquad
+S_t=\Delta Q_t\bigl[\hat c_{t,h}+g_t-\hat g_{t+h\mid t}\bigr]-K_{\mathrm{reb}}(\Delta Q_t).
+\label{eq:score}
+\end{equation}
+Стратегия \textsc{BASE} принимает каждый допустимый сигнал увеличения при $\alpha_t\geq\alpha_U$. Стратегия \textsc{NEW} принимает его при $S_t>0$ и допустимой оценке AR(1). При $\hat\phi_t\notin(0,1)$ или недостатке наблюдений увеличение пропускается. Сокращения выполняются по общему правилу. Фильтр проверяет, покрывают ли ожидаемые фандинг и сужение базиса комиссию дополнительной позиции.
+
+\section{Данные и протокол проверки}
+
+Использованы часовые цены ETHUSDT spot, часовые mark-цены ETHUSDT perpetual и история фандинга Binance. Доступность цены приравнена к концу соответствующего часа; расчёт фандинга учитывается по времени события. В исходном ряду 27\,024 часовых наблюдения и 3\,378 выплат. Калибровка охватывает 1 ноября 2023 года -- 1 января 2026 года (19\,008 часов), отложенная проверка -- 1 января -- 1 сентября 2026 года (5\,832 часа и 729 выплат в позиции). Периоды запускаются независимо с одинаковым начальным капиталом $D=10\,000$ USDT.
+
+На калибровке проверены 48 полос для \textsc{BASE}; общая полоса выбиралась по наибольшему конечному капиталу среди прогонов без ликвидации и с максимальной просадкой не более 5\%. Затем для \textsc{NEW} проверены окна $w\in\{24,48,72\}$ часов и горизонты $h\in\{8,24\}$ часа. Выбранные параметры: $\alpha_L=0{,}105$, $\alpha^\dagger=0{,}165$, $\alpha_U=0{,}215$, $w=48$, $h=8$. Для выбранного окна средняя абсолютная ошибка прогноза на 8 часов составила 0,3877 USDT/ETH с подстановкой постоянного базиса при недопустимой оценке AR(1) против 0,4559 USDT/ETH у постоянного базиса.
+
+Сигнал формируется после закрытия часа, а позиция меняется на следующем часовом наблюдении. Сигналы разрешены с 72-го часа периода. Комиссии на каждой ноге составляют 0,05\% номинала. При ликвидации короткая позиция закрывается движком, спот продаётся на следующем рыночном наблюдении; повторный вход отсутствует. Для сопоставления дополнительно рассчитаны \textsc{FIXED}, удерживающая исходную пару без ребалансировок, и \textsc{LEND}, размещающая тот же капитал в USDT на Aave V3 Ethereum. Капитал \textsc{LEND} растёт пропорционально отношению индексов \texttt{getReserveNormalizedIncome} на границах периода.
+
+\section{Результаты}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Отложенная проверка: январь -- август 2026 года.}
+\label{tab:results}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Вариант & NAV, USDT & Доходность & Просадка & Комиссии, USDT & Ребал. \\
+\midrule
+\textsc{FIXED} & 10\,062,91 & 0,6291\% & 0,4160\% & 8,25 & 0 \\
+\textsc{BASE}  & 10\,056,19 & 0,5619\% & 0,6881\% & 30,86 & 38 \\
+\textsc{NEW}   & 10\,070,20 & 0,7020\% & 0,5506\% & 19,83 & 10 \\
+\textsc{LEND}  & 10\,192,23 & 1,9223\% & 0,0000\% & 0,00 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Конечный капитал \textsc{NEW} превышает результат \textsc{BASE} на 14,00 USDT. Разность состоит из 11,03 USDT экономии комиссий, 1,46 USDT дополнительного фандинга и 1,51 USDT разницы переоценки двух ног. Оборот сократился с 61\,728,28 до 39\,660,12 USDT, число ребалансировок -- с 38 до 10. Фильтр допустил два увеличения из 2\,155 проверок верхней границы. Ликвидаций на отложенном периоде не было. \textsc{LEND} показала наибольший конечный капитал.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{../results/figures/holdout_nav.pdf}
+\caption{Капитал стратегий и разность капиталов \textsc{NEW} и \textsc{BASE} на отложенном периоде. Для \textsc{LEND} использованы дневные значения индекса Aave.}
+\label{fig:nav}
+\end{figure}
+
+Исполнение по ценам Binance служит приближением и не моделирует конкретную DEX или Perp DEX. Проскальзывание, gas и расходы на размещение в Aave приняты равными нулю. Просадка парных стратегий вычислена на рыночных и фандинговых событиях, просадка \textsc{LEND} -- по 244 дневным индексам. Опубликованные результаты исходной стратегии, 10,06\% на Binance и 18,31\% на Hyperliquid, относятся к другому периоду и протоколу исполнения. Выводы данной работы относятся к одной отложенной выборке.
+
+\section{Заключение}
+
+Фильтр AR(1) сократил число увеличений позиции и торговые расходы. На отложенной выборке \textsc{NEW} превысила \textsc{BASE} на 14,00 USDT при одинаковом исходном капитале и ограничениях. Размещение USDT в Aave V3 Ethereum показало более высокую доходность, чем обе парные стратегии.
+
+\begin{thebibliography}{9}
+\bibitem{basis-paper} \href{https://arxiv.org/abs/2605.05089}{Исходная постановка стратегии управления залогом}.
+\bibitem{binance} Binance: \href{https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints}{spot-цены}, \href{https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data}{mark-цены}, \href{https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History}{фандинг}.
+\bibitem{aave} \href{https://aave.com/docs/aave-v3/smart-contracts/pool#getreservenormalizedincome}{Aave V3 Pool: индекс резерва}.
+\bibitem{fractal} \href{https://github.com/Logarithm-Labs/fractal-defi/tree/5a2812054f9fba669c6c829f9d8b4b9ed7cc0586}{Fractal: зафиксированная версия кода}.
+\end{thebibliography}
+
+\end{document}

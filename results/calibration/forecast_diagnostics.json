@@ -1,0 +1,347 @@
+{
+  "first_close_at_utc": "2023-11-01T01:00:00+00:00",
+  "last_close_at_utc": "2026-01-01T00:00:00+00:00",
+  "market_observations": 19008,
+  "funding_events_while_invested": 2376,
+  "first_funding_at_utc": "2023-11-01T08:00:00+00:00",
+  "last_funding_at_utc": "2026-01-01T00:00:00.008000+00:00",
+  "error_unit": "USDT/ETH",
+  "forecasts": [
+    {
+      "window_hours": 24,
+      "horizon_hours": 8,
+      "overall": {
+        "forecast_origins": 18833,
+        "valid_ar1_fits": 13171,
+        "coverage": 0.6993575107524027,
+        "persistence_mae": 0.45588606097647916,
+        "persistence_mae_on_valid_fits": 0.4683276582150189,
+        "ar1_mae_on_valid_fits": 0.37517183292038264,
+        "mae_with_persistence_fallback": 0.39073683488633665
+      },
+      "by_forecast_origin_year": {
+        "2023": {
+          "forecast_origins": 1296,
+          "valid_ar1_fits": 1119,
+          "coverage": 0.8634259259259259,
+          "persistence_mae": 0.3806182250154302,
+          "persistence_mae_on_valid_fits": 0.3752922447363759,
+          "ar1_mae_on_valid_fits": 0.3455826553363439,
+          "mae_with_persistence_fallback": 0.3549661952788285
+        },
+        "2024": {
+          "forecast_origins": 8784,
+          "valid_ar1_fits": 6163,
+          "coverage": 0.7016165755919854,
+          "persistence_mae": 0.4718819035291451,
+          "persistence_mae_on_valid_fits": 0.4960809781973095,
+          "ar1_mae_on_valid_fits": 0.41030601273060796,
+          "mae_with_persistence_fallback": 0.4117007659868771
+        },
+        "2025": {
+          "forecast_origins": 8753,
+          "valid_ar1_fits": 5889,
+          "coverage": 0.6727978978635897,
+          "persistence_mae": 0.45097798767851305,
+          "persistence_mae_on_valid_fits": 0.45696119814229785,
+          "ar1_mae_on_valid_fits": 0.34402534617324754,
+          "mae_with_persistence_fallback": 0.37499498388030245
+        }
+      }
+    },
+    {
+      "window_hours": 24,
+      "horizon_hours": 24,
+      "overall": {
+        "forecast_origins": 18817,
+        "valid_ar1_fits": 13156,
+        "coverage": 0.6991550193973535,
+        "persistence_mae": 0.493499718098,
+        "persistence_mae_on_valid_fits": 0.5069166038393178,
+        "ar1_mae_on_valid_fits": 0.41263302398597757,
+        "mae_with_persistence_fallback": 0.427580879996786
+      },
+      "by_forecast_origin_year": {
+        "2023": {
+          "forecast_origins": 1296,
+          "valid_ar1_fits": 1119,
+          "coverage": 0.8634259259259259,
+          "persistence_mae": 0.4754002322916737,
+          "persistence_mae_on_valid_fits": 0.4584037520375399,
+          "ar1_mae_on_valid_fits": 0.3868987402648393,
+          "mae_with_persistence_fallback": 0.4136609512934854
+        },
+        "2024": {
+          "forecast_origins": 8784,
+          "valid_ar1_fits": 6163,
+          "coverage": 0.7016165755919854,
+          "persistence_mae": 0.530012578795539,
+          "persistence_mae_on_valid_fits": 0.5597243723203026,
+          "ar1_mae_on_valid_fits": 0.47267486224365546,
+          "mae_with_persistence_fallback": 0.4689371996286017
+        },
+        "2025": {
+          "forecast_origins": 8737,
+          "valid_ar1_fits": 5874,
+          "coverage": 0.6723131509671512,
+          "persistence_mae": 0.45947522058601836,
+          "persistence_mae_on_valid_fits": 0.4607524233861139,
+          "ar1_mae_on_valid_fits": 0.3545395296553486,
+          "mae_with_persistence_fallback": 0.3880668953285484
+        }
+      }
+    },
+    {
+      "window_hours": 48,
+      "horizon_hours": 8,
+      "overall": {
+        "forecast_origins": 18833,
+        "valid_ar1_fits": 15435,
+        "coverage": 0.8195720278235012,
+        "persistence_mae": 0.45588606097647916,
+        "persistence_mae_on_valid_fits": 0.4580367385830939,
+        "ar1_mae_on_valid_fits": 0.37484862564352467,
+        "mae_with_persistence_fallback": 0.387707410563786
+      },
+      "by_forecast_origin_year": {
+        "2023": {
+          "forecast_origins": 1296,
+          "valid_ar1_fits": 1262,
+          "coverage": 0.9737654320987654,
+          "persistence_mae": 0.3806182250154302,
+          "persistence_mae_on_valid_fits": 0.37742580701267625,
+          "ar1_mae_on_valid_fits": 0.34776404859863885,
+          "mae_with_persistence_fallback": 0.35173463001657584
+        },
+        "2024": {
+          "forecast_origins": 8784,
+          "valid_ar1_fits": 7378,
+          "coverage": 0.839936247723133,
+          "persistence_mae": 0.4718819035291451,
+          "persistence_mae_on_valid_fits": 0.4854913964285743,
+          "ar1_mae_on_valid_fits": 0.42025744766879713,
+          "mae_with_persistence_fallback": 0.41708954538369464
+        },
+        "2025": {
+          "forecast_origins": 8753,
+          "valid_ar1_fits": 6795,
+          "coverage": 0.7763052667656803,
+          "persistence_mae": 0.45097798767851305,
+          "persistence_mae_on_valid_fits": 0.44319796449301474,
+          "ar1_mae_on_valid_fits": 0.33057407778895304,
+          "mae_with_persistence_fallback": 0.36354747126652864
+        }
+      }
+    },
+    {
+      "window_hours": 48,
+      "horizon_hours": 24,
+      "overall": {
+        "forecast_origins": 18817,
+        "valid_ar1_fits": 15419,
+        "coverage": 0.8194186108306318,
+        "persistence_mae": 0.493499718098,
+        "persistence_mae_on_valid_fits": 0.49838528985602665,
+        "ar1_mae_on_valid_fits": 0.4132237406824638,
+        "mae_with_persistence_fallback": 0.4237167597780146
+      },
+      "by_forecast_origin_year": {
+        "2023": {
+          "forecast_origins": 1296,
+          "valid_ar1_fits": 1262,
+          "coverage": 0.9737654320987654,
+          "persistence_mae": 0.4754002322916737,
+          "persistence_mae_on_valid_fits": 0.47224451786846966,
+          "ar1_mae_on_valid_fits": 0.4043711618681639,
+          "mae_with_persistence_fallback": 0.4093075044580426
+        },
+        "2024": {
+          "forecast_origins": 8784,
+          "valid_ar1_fits": 7378,
+          "coverage": 0.839936247723133,
+          "persistence_mae": 0.530012578795539,
+          "persistence_mae_on_valid_fits": 0.5468464837557631,
+          "ar1_mae_on_valid_fits": 0.4803718847237953,
+          "mae_with_persistence_fallback": 0.4741781535157282
+        },
+        "2025": {
+          "forecast_origins": 8737,
+          "valid_ar1_fits": 6779,
+          "coverage": 0.775895616344283,
+          "persistence_mae": 0.45947522058601836,
+          "persistence_mae_on_valid_fits": 0.4505084592993135,
+          "ar1_mae_on_valid_fits": 0.34179033571516826,
+          "mae_with_persistence_fallback": 0.37512130507990404
+        }
+      }
+    },
+    {
+      "window_hours": 72,
+      "horizon_hours": 8,
+      "overall": {
+        "forecast_origins": 18833,
+        "valid_ar1_fits": 16659,
+        "coverage": 0.8845643285721871,
+        "persistence_mae": 0.45588606097647916,
+        "persistence_mae_on_valid_fits": 0.45802330789243295,
+        "ar1_mae_on_valid_fits": 0.38467317308116467,
+        "mae_with_persistence_fallback": 0.3910031482264702
+      },
+      "by_forecast_origin_year": {
+        "2023": {
+          "forecast_origins": 1296,
+          "valid_ar1_fits": 1284,
+          "coverage": 0.9907407407407407,
+          "persistence_mae": 0.3806182250154302,
+          "persistence_mae_on_valid_fits": 0.3751480899999974,
+          "ar1_mae_on_valid_fits": 0.36001015479015525,
+          "mae_with_persistence_fallback": 0.3656204558723459
+        },
+        "2024": {
+          "forecast_origins": 8784,
+          "valid_ar1_fits": 7972,
+          "coverage": 0.9075591985428051,
+          "persistence_mae": 0.4718819035291451,
+          "persistence_mae_on_valid_fits": 0.4838685156911718,
+          "ar1_mae_on_valid_fits": 0.43545667297834717,
+          "mae_with_persistence_fallback": 0.4279452903567136
+        },
+        "2025": {
+          "forecast_origins": 8753,
+          "valid_ar1_fits": 7403,
+          "coverage": 0.8457671655432423,
+          "persistence_mae": 0.45097798767851305,
+          "persistence_mae_on_valid_fits": 0.44456576138457676,
+          "ar1_mae_on_valid_fits": 0.33426404898354434,
+          "mae_with_persistence_fallback": 0.3576884210265259
+        }
+      }
+    },
+    {
+      "window_hours": 72,
+      "horizon_hours": 24,
+      "overall": {
+        "forecast_origins": 18817,
+        "valid_ar1_fits": 16643,
+        "coverage": 0.8844661742041771,
+        "persistence_mae": 0.493499718098,
+        "persistence_mae_on_valid_fits": 0.4974636668767693,
+        "ar1_mae_on_valid_fits": 0.4232869786158773,
+        "mae_with_persistence_fallback": 0.42789294641675296
+      },
+      "by_forecast_origin_year": {
+        "2023": {
+          "forecast_origins": 1296,
+          "valid_ar1_fits": 1284,
+          "coverage": 0.9907407407407407,
+          "persistence_mae": 0.4754002322916737,
+          "persistence_mae_on_valid_fits": 0.4707650250623126,
+          "ar1_mae_on_valid_fits": 0.41521737840985473,
+          "mae_with_persistence_fallback": 0.4203669157008127
+        },
+        "2024": {
+          "forecast_origins": 8784,
+          "valid_ar1_fits": 7972,
+          "coverage": 0.9075591985428051,
+          "persistence_mae": 0.530012578795539,
+          "persistence_mae_on_valid_fits": 0.5431894938509801,
+          "ar1_mae_on_valid_fits": 0.4977269493878703,
+          "mae_with_persistence_fallback": 0.4887526283788824
+        },
+        "2025": {
+          "forecast_origins": 8737,
+          "valid_ar1_fits": 7387,
+          "coverage": 0.8454847201556598,
+          "persistence_mae": 0.45947522058601836,
+          "persistence_mae_on_valid_fits": 0.4527573941613711,
+          "ar1_mae_on_valid_fits": 0.34435451884468526,
+          "mae_with_persistence_fallback": 0.3678222458848214
+        }
+      }
+    },
+    {
+      "window_hours": 168,
+      "horizon_hours": 8,
+      "overall": {
+        "forecast_origins": 18833,
+        "valid_ar1_fits": 17599,
+        "coverage": 0.9344767164020602,
+        "persistence_mae": 0.45588606097647916,
+        "persistence_mae_on_valid_fits": 0.45929054781919604,
+        "ar1_mae_on_valid_fits": 0.4204722262382592,
+        "mae_with_persistence_fallback": 0.4196112432892861
+      },
+      "by_forecast_origin_year": {
+        "2023": {
+          "forecast_origins": 1296,
+          "valid_ar1_fits": 1296,
+          "coverage": 1.0,
+          "persistence_mae": 0.3806182250154302,
+          "persistence_mae_on_valid_fits": 0.3806182250154302,
+          "ar1_mae_on_valid_fits": 0.43162692684008647,
+          "mae_with_persistence_fallback": 0.43162692684008647
+        },
+        "2024": {
+          "forecast_origins": 8784,
+          "valid_ar1_fits": 8406,
+          "coverage": 0.9569672131147541,
+          "persistence_mae": 0.4718819035291451,
+          "persistence_mae_on_valid_fits": 0.47881093424339877,
+          "ar1_mae_on_valid_fits": 0.4952570683064453,
+          "mae_with_persistence_fallback": 0.4876203146099703
+        },
+        "2025": {
+          "forecast_origins": 8753,
+          "valid_ar1_fits": 7897,
+          "coverage": 0.9022049583000115,
+          "persistence_mae": 0.45097798767851305,
+          "persistence_mae_on_valid_fits": 0.4514231250095002,
+          "ar1_mae_on_valid_fits": 0.33903650705310784,
+          "mae_with_persistence_fallback": 0.3495822237116867
+        }
+      }
+    },
+    {
+      "window_hours": 168,
+      "horizon_hours": 24,
+      "overall": {
+        "forecast_origins": 18817,
+        "valid_ar1_fits": 17583,
+        "coverage": 0.9344210022851677,
+        "persistence_mae": 0.493499718098,
+        "persistence_mae_on_valid_fits": 0.49941500771370473,
+        "ar1_mae_on_valid_fits": 0.46989958946144955,
+        "mae_with_persistence_fallback": 0.46591989139186174
+      },
+      "by_forecast_origin_year": {
+        "2023": {
+          "forecast_origins": 1296,
+          "valid_ar1_fits": 1296,
+          "coverage": 1.0,
+          "persistence_mae": 0.4754002322916737,
+          "persistence_mae_on_valid_fits": 0.4754002322916737,
+          "ar1_mae_on_valid_fits": 0.4877550629746953,
+          "mae_with_persistence_fallback": 0.4877550629746953
+        },
+        "2024": {
+          "forecast_origins": 8784,
+          "valid_ar1_fits": 8406,
+          "coverage": 0.9569672131147541,
+          "persistence_mae": 0.530012578795539,
+          "persistence_mae_on_valid_fits": 0.5393585520806579,
+          "ar1_mae_on_valid_fits": 0.5829739938368892,
+          "mae_with_persistence_fallback": 0.5717511265417685
+        },
+        "2025": {
+          "forecast_origins": 8737,
+          "valid_ar1_fits": 7881,
+          "coverage": 0.9020258670024036,
+          "persistence_mae": 0.45947522058601836,
+          "persistence_mae_on_valid_fits": 0.4607597247544794,
+          "ar1_mae_on_valid_fits": 0.3463563669194991,
+          "mae_with_persistence_fallback": 0.3562804325469341
+        }
+      }
+    }
+  ]
+}

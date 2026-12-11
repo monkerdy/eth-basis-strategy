@@ -1,0 +1,22 @@
+{
+  "chain_id": 1,
+  "pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+  "asset": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+  "source_rpc": "https://mainnet.gateway.tenderly.co",
+  "start": {
+    "requested_utc": "2026-01-01T01:00:00+00:00",
+    "block": 24136351,
+    "block_hash": "0x127eeaf4af5393ebd82b2754d93a9eca79214885f6e46146022209b84308f248",
+    "block_utc": "2026-01-01T00:59:59+00:00",
+    "index_raw": "1151618560102556524992019849"
+  },
+  "end": {
+    "requested_utc": "2026-09-01T00:00:00.005000+00:00",
+    "block": 25878704,
+    "block_hash": "0x1d63bf12e101c849b9e8bceca81a71d801735fca65ff9f1f12284e9d77c20547",
+    "block_utc": "2026-08-31T23:59:59+00:00",
+    "index_raw": "1173756452515866075283132541"
+  },
+  "return_percent": "1.92232855",
+  "final_nav_usdt": "10192.23285539"
+}
